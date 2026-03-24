@@ -1,0 +1,110 @@
+{
+  "projectType": "saas",
+  "projectName": "GlobalTV Roku",
+  "projectDescription": "A Roku SceneGraph channel app for live TV streaming, featuring on-device login, channel playlist loading, ad system, deep linking, and Roku Channel Store certification support.",
+  "theme": "linden",
+  "primaryColor": "#2D57C1",
+  "lightColor": "#1A1A2E",
+  "darkColor": "#0F1020",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "requirements"
+            ]
+          },
+          {
+            "group": "Architecture",
+            "pages": [
+              "architecture/overview",
+              "architecture/app-flow",
+              "architecture/global-state"
+            ]
+          },
+          {
+            "group": "Core Features",
+            "pages": [
+              "features/authentication",
+              "features/playlist",
+              "features/player",
+              "features/ads",
+              "features/deep-linking",
+              "features/connectivity",
+              "features/settings"
+            ]
+          },
+          {
+            "group": "Configuration",
+            "pages": [
+              "configuration/manifest",
+              "configuration/app-constants"
+            ]
+          },
+          {
+            "group": "Build & Deploy",
+            "pages": [
+              "build/makefile-targets",
+              "build/sideloading",
+              "build/packaging",
+              "build/certification"
+            ]
+          },
+          {
+            "group": "Reference",
+            "pages": [
+              "reference/components",
+              "reference/tasks",
+              "reference/utilities",
+              "reference/logging"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Splash screen and onboarding flow",
+    "On-device login with credential storage via roRegistry",
+    "M3U8/HLS live channel playlist loading and parsing",
+    "Live stream playback with error handling and reconnection",
+    "Three ad formats (A, B, C) with polling and impression tracking",
+    "Channel overlay with number badges",
+    "Periodic connectivity monitoring",
+    "Settings panel with server management, refresh, and logout",
+    "Deep link support for mediaType=live",
+    "Roku Channel Store certification checklist via make check"
+  ],
+  "publicApiSurface": [
+    "AppConstants() — returns global configuration object",
+    "GTV_Log() / GTV_Warn() / GTV_Error() — logging utilities",
+    "GTV_GetSafeMarginPct() — responsive safe-area margin",
+    "GTV_GetLayoutContext(node) — scaled layout context for UI positioning",
+    "GTV_AuthClassifyFailure(httpCode, reasonText, bodyText, subscriberActive) — auth error classifier",
+    "AuthTask — background task for authentication against backend",
+    "PlaylistTask — background task for downloading and parsing M3U8 playlist",
+    "AdsPollingTask — background task for ad snapshot polling",
+    "ConnectivityTask — background task for periodic connectivity checks",
+    "HandshakeTask — background task for backend device handshake",
+    "MetricsTask — background task for metric event tracking",
+    "ServerProbeTask — background task for server health probing",
+    "AdManager — ad lifecycle manager (handshake, snapshot, render, impressions)",
+    "AdFormatA / AdFormatB / AdFormatC — individual ad format renderers",
+    "RegistryManager — credential and preferences persistence via roRegistry",
+    "ServerManager — active server selection and profile management",
+    "HttpClient — HTTP request wrapper with retry and timeout support",
+    "M3UParser — M3U8 playlist parser for channels and categories",
+    "HealthCheck — server health endpoint checker",
+    "NetworkDetector — network status detection helper",
+    "make zip — packages app into out/GlobalTV.zip",
+    "make install ROKU_IP=... ROKU_PASS=... — sideloads to Roku device",
+    "make pkg ROKU_IP=... ROKU_PASS=... SIGN_PASSWORD=... — generates signed .pkg",
+    "make check — validates manifest and code for Roku certification",
+    "make screenshot ROKU_IP=... ROKU_PASS=... — captures HD screenshot from device"
+  ]
+}
